@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kornit OpEx - שיפור מתמיד</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #005bb7;
+            --accent: #00d1b2;
+            --bg: #f0f2f5;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary);
+            box-sizing: border-box;
+        }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .header i { font-size: 40px; color: var(--primary); margin-bottom: 10px; }
+        h1 { font-size: 24px; margin: 0; color: var(--primary); }
+        p { color: #666; font-size: 14px; margin-top: 5px; }
+        
+        .input-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 15px; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            background-color: #f9fbff;
+        }
+
+        /* עיצוב כפתורי דחיפות */
+        .urgency-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .urgency-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #666;
+            font-family: inherit;
+        }
+
+        .urgency-btn:hover { background: #f9f9f9; }
+
+        /* מצבי בחירה של כפתורי דחיפות */
+        .urgency-btn.active[data-level="Low"] { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .urgency-btn.active[data-level="Medium"] { background: #fff3e0; border-color: #ff9800; color: #ef6c00; }
+        .urgency-btn.active[data-level="High"] { background: #ffebee; border-color: #f44336; color: #c62828; }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover { background: #00448a; }
+
+        .footer-text {
+            text-align: center;
+            font-size: 11px;
+            color: #bbb;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <i class="fas fa-chart-line"></i>
+        <h1>הזדמנות לשיפור</h1>
+        <p>קורנית דיגיטל - מצוינות תפעולית</p>
+    </div>
+
+    <form action="https://formspree.io/f/mzdvnnng" method="POST" enctype="multipart/form-data">
+        
+        <div class="input-group">
+            <label>על איזה קו מדובר?</label>
+            <input type="text" name="קו_ייצור" placeholder="למשל: ייצור דיו, אריזה, מחסן..." required>
+        </div>
+
+        <div class="input-group">
+            <label>מה ההזדמנות לשיפור שזיהית?</label>
+            <textarea name="תיאור_השיפור" rows="4" placeholder="פרטי בקצרה את המצב ומה ניתן לשפר" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>רמת דחיפות / אימפקט</label>
+            <div class="urgency-selector">
+                <button type="button" class="urgency-btn" data-level="Low" onclick="selectUrgency('Low')">נמוכה</button>
+                <button type="button" class="urgency-btn" data-level="Medium" onclick="selectUrgency('Medium')">בינונית</button>
+                <button type="button" class="urgency-btn" data-level="High" onclick="selectUrgency('High')">גבוהה!</button>
+            </div>
+            <input type="hidden" name="רמת_דחיפות" id="priorityInput" value="לא צוין">
+        </div>
+
+        <div class="input-group">
+            <label>שם השולח</label>
+            <input type="text" name="שם_העובד" placeholder="איך קוראים לך?">
+        </div>
+
+        <div class="input-group">
+            <label>צילום מהשטח (מומלץ)</label>
+            <input type="file" name="תמונה" accept="image/*" capture="environment">
+        </div>
+
+        <button type="submit" class="btn-submit">
+            שלח דיווח למצוינות
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+
+    <div class="footer-text">KORNIT DIGITAL • CONTINUOUS IMPROVEMENT</div>
+</div>
+
+<script>
+    function selectUrgency(level) {
+        // עדכון השדה הנסתר שישלח בטופס
+        document.getElementById('priorityInput').value = level;
+        
+        // עדכון העיצוב הוויזואלי של הכפתורים
+        const buttons = document.querySelectorAll('.urgency-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-level') === level) {
+                btn.classList.add('active');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
